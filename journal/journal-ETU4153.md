@@ -21,7 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12 12h30 | 1 | Ajout du contrôle de capacité (R3) | `312b943` | Ylang 2/1 refus, Vanille 2/4 accepté, 2/5 refus, id 99 refus, 30/02 = refus date seul | `intdiv(enfants+1, 2)` |
 | 2 | 18/12 13h00 | 1 | Ajout des contrôles de durée et d'adulte (R4) + branchement de Validation dans POST /devis | `3f2c5a3` | Ylang 10/02→13/03 : refus 31 nuits ; Vanille 0/1 : refus adulte seul ; Ylang 0/8 : adulte + capacité ; 30/02 : refus date seul | Encodage Disponibilite corrigé, retour `array` confirmé |
 | 3 | 18/12 13h50 | 2 | Ajout des saisons (R5) et du détail nuit par nuit | `42f4641` | Vanille 04/02 → 180 000 (basse), 16/07 → 270 000 (haute), 15/09 → 270 000, 16/09 → 216 000, 15/12 → 270 000, 05/01 → 270 000 | `coefficientWeekEnd()` laissé à 100 ; B utilise `Tarif::prixNuit()` |
-| 4 | 18/12 14h25 | 2 | Majoration week-end (R6) | `` | Vanille 04→07/02 : 180 000 + 216 000 + 216 000 = 612 000 ; 16/07 : 324 000 ; Baobab 01→15/03 : 3 700 000 | Un seul arrondi dans `prixNuit()`, pas de double arrondi saison puis week-end | 
+| 4 | 18/12 14h25 | 2 | Majoration week-end (R6) | `94f046a` | Vanille 04→07/02 : 180 000 + 216 000 + 216 000 = 612 000 ; 16/07 : 324 000 ; Baobab 01→15/03 : 3 700 000 | Un seul arrondi dans `prixNuit()`, pas de double arrondi saison puis week-end | 
 | 3 | | | | | | |
 | 3 | | | | | | |
 
