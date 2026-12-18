@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | 18/12 13h16 | 1 | Ajout du contrôle des dates (R1) | `` | 30 février : REFUS — Les dates doivent être de vraies dates au format AAAA-MM-JJ. / départ = arrivée : REFUS — Le départ doit être strictement après l'arrivée./  arrivée passée: REFUS — L'arrivée ne peut pas être dans le passé. / arrivée aujourd hui: ACCEPTÉ / séjour normal: ACCEPTÉ |  |
+| 0 | 18/12 13h16 | 1 | Ajout du contrôle des dates (R1) | `27a90d5` | 30 février : REFUS — Les dates doivent être de vraies dates au format AAAA-MM-JJ. / départ = arrivée : REFUS — Le départ doit être strictement après l'arrivée./  arrivée passée: REFUS — L'arrivée ne peut pas être dans le passé. / arrivée aujourd hui: ACCEPTÉ / séjour normal: ACCEPTÉ |  |
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
