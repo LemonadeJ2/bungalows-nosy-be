@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8 | 18/12 15:05 | 2 | Ajout du calcul de l'acompte (R12) | `246d951` | Cas A net 612 000 -> acompte 184 000 ; cas F net 3 145 000 -> 944 000 ; cas G (arrivée dans moins de 7 jours, 2027-02-26 pour 2027-03-01) -> net entier 2 340 000 | 30 % du net arrondi au millier supérieur, plafonné au net ; si arrivée < 7 jours net entier exigé |
 | 9 | 18/12 15:46 | 3 | Réservation sûre avec remise fidélité (R9, R15) | `1f0f084` | Réservation D2 (Vanille 2027-02-08->2027-02-13, rakoto@exemple.mg, 2 adultes, jour 2026-12-18) : net 889 200, taxe 20 000, verse 267 000 ; 2e réservation du même créneau refusée (occupé) | `POST /reserver` revalide R1/R3/R4/R7/R2, recalcule le devis (R9 fidélité côté serveur) puis vérif dispo + INSERT dans la même transaction BEGIN IMMEDIATE, COMMIT/ROLLBACK garanti |
 | 10 | 18/12 15:53 | 3 | Preuve de concurrence réservation (R15) | `969ed1d` | `php concurrence.php` : sans verrou 2 insertions passent (double réservation) ; avec méthode protégée le 2e est bloqué (`database is locked`) puis refusé après COMMIT, total final = 1 | |
-
+| 11 | 18/12 16:24 | 3 | Captures d'écran des écrans à livrer | `2a7ba87` | Refus : Ylang 2027-01-14->2027-01-16 (occupé) ; Devis : Vanille 2027-02-08->2027-02-13 rakoto@exemple.mg (fidélité 5 %, net 889 200 Ar, acompte 267 000 Ar) ; Réservation : même séjour enregistré (CONFIRMEE) ; Annulation : Rakoto Ylang 2027-01-10->2027-01-14 annulée le 2027-01-03 (pénalité 30 %, 136 800 Ar, remb. 200 Ar) | 4 captures demandées par le livrable : refus, devis, réservation, annulation |
 
 ## Relectures croisées
 
