@@ -44,6 +44,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 1. arrivee1 < depart2 AND depart1 > arrivee2
 2. Le jour du départ, le bungalow est libéré le matin et la nuit a déjà été payée par le premier client : un autre client peut arriver ce même jour sans nuit commune. Exemple réel : Rakoto part d'Ylang le 14/01/2027 et Rasoa y arrive le 14/01/2027 — accepté.
+3. Non applicable signifie qu'il n'est pas possible d'appliquer une remise sur le jour choisit, tant dis que non cummulable signifie qu'on ne peut appliquer qu'une seule remise meme si en théorie on peut etre éligible à d'autre
+4. la taxe de séjour est de 2 000 Ar par adulte et par nuit, comptée sur les 7 premières nuits seulement
 
 ## Bogue le plus instructif
 
