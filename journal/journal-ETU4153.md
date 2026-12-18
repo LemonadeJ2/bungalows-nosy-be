@@ -24,7 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 14h25 | 2 | Majoration week-end (R6) | `94f046a` | Vanille 04→07/02 : 180 000 + 216 000 + 216 000 = 612 000 ; 16/07 : 324 000 ; Baobab 01→15/03 : 3 700 000 | Un seul arrondi dans `prixNuit()`, pas de double arrondi saison puis week-end | 
 | 5 | 18/12 14h50 | 2 | Séjour minimal (R7) et cumul R7+R2 | `6f8f879` | Vanille 24→27/12 : refus 5 nuits ; 14→16/07 : refus 3 nuits ; 20→23/12 : accepté ; Ylang test 24→26/12 : 2 refus ensemble | `Tarif::nuitsMinimales()` réutilise `estHauteSaison()` ; aucun `date()` caché |
 | 6 | 18/12 15h30 | 3 | Pénalité d'annulation (R13) | `af50dec` | Rakoto n°3 : 27/12 → 0 / 137 000 / 0 ; 03/01 → 136 800 / 200 / 0 ; 05/01 → 319 200 / 0 / 182 200 ; 12/01 → 456 000 / 0 / 319 000 ; refus départ et doublon | Suppression logique (UPDATE), `reste dû` affiché dans le message |
-| 7 | 18/12 16h48 | 3 | Doubling des seuils en haute saison (R14) | `` | Vanille 10→15/08 : 13/07 → 0 / 438 000 / 0 ; 28/07 → 1 020 600 / 0 / 582 600 ; 06/08 idem ; 07/08 → 1 458 000 / 0 / 1 020 000 ; Rakoto 28/12 → 30 % | Seule la nuit d'arrivée est testée via `Tarif::estHauteSaison()` |
+| 7 | 18/12 16h48 | 3 | Doubling des seuils en haute saison (R14) | `44e7484` | Vanille 10→15/08 : 13/07 → 0 / 438 000 / 0 ; 28/07 → 1 020 600 / 0 / 582 600 ; 06/08 idem ; 07/08 → 1 458 000 / 0 / 1 020 000 ; Rakoto 28/12 → 30 % | Seule la nuit d'arrivée est testée via `Tarif::estHauteSaison()` |
 
 ## Relectures croisées
 
