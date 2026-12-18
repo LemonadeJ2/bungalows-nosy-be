@@ -20,13 +20,18 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | `Bungalows\Base` | Connexion SQLite fournie (`ouvrir()`, `enMemoire()`) |
 | `Bungalows\Dates` | Lecture des dates, écart en jours, liste des nuits (fourni) |
 | `Bungalows\Validation` | R1, R3, R4 : liste des refus d'une demande (Personne A) |
-| `Bungalows\Disponibilite` | R2 : requête SQL de comptage des conflits (Personne B) |
+| `Bungalows\Disponibilite` | R2 : requête SQL de comptage des conflits; renvoie la liste des refus (Personne B) |
 
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | `2027-02-30` (30 février) | Refus immédiat, un seul message : `Dates::lire()` échoue | `curl -X POST /devis` avec cette date |
+| 2 | R3 | Ylang, 2 adultes + 1 enfant | Refus : `2 + intdiv(1+1, 2) = 3 > 2` places | Jeu d'essai Ylang 2/1 |
+| 3 | R3 | Vanille, 2 adultes + 5 enfants | Refus : `2 + 3 = 5 > 4` places | Jeu d'essai Vanille 2/5 |
+| 4 | R4 | Ylang, 10/02 → 13/03/2027 | Refus : 31 nuits > 30 (`Dates::ecartJours`) | `curl` avec ces dates |
+| 5 | R4 | Vanille, 0 adulte + 1 enfant | Refus « au moins un adulte », sans refus capacité | Jeu d'essai 0/1 |
+| 6 | R2 | Ylang, 14 → 16 janvier 2027 | Refus indisponible : une nuit commune avec Rasoa | Jeu d'essai du §3 |
 
 ## Table de décision de l'annulation
 
@@ -37,7 +42,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 ## Réponses aux questions
 
 1. arrivee1 < depart2 AND depart1 > arrivee2
-2. 
+2. Le jour du départ, le bungalow est libéré le matin et la nuit a déjà été payée par le premier client : un autre client peut arriver ce même jour sans nuit commune. Exemple réel : Rakoto part d'Ylang le 14/01/2027 et Rasoa y arrive le 14/01/2027 — accepté.
 
 ## Bogue le plus instructif
 

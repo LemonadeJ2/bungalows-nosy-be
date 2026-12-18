@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -51,32 +52,24 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
 
 Flight::route('POST /devis', function (): void {
     $db = Base::ouvrir();
     $saisie = demande();
     $jour = jourDuFormulaire();
-    $erreurs = [];
 
+    // R1, R3, R4 : on refuse d'abord toute demande invalide
+    $erreurs = Validation::verifier($saisie, $jour, $db);
 
+    // R2 : disponibilité uniquement si la demande est valide 
     if ($erreurs === []) {
-
-        $stmt = $db->prepare('SELECT COUNT(*) FROM bungalow WHERE id = :id');
-        $stmt->bindValue(':id', $saisie['id_bungalow'], PDO::PARAM_INT);
-        $stmt->execute();
-        $bungalowExiste = (int) $stmt->fetchColumn() > 0;
-
-        if (!$bungalowExiste) {
-            $erreurs[] = 'Le bungalow demandé n\'existe pas.';
-        } else {
-            $erreurs = array_merge($erreurs, Disponibilite::estLibre(
-                $db,
-                $saisie['id_bungalow'],
-                $saisie['arrivee'],
-                $saisie['depart']
-            ));
-        }
+        $erreurs = array_merge($erreurs, Disponibilite::estLibre(
+            $db,
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        ));
     }
 
     $resultat = [
@@ -94,7 +87,6 @@ Flight::route('POST /devis', function (): void {
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

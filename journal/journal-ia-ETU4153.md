@@ -21,7 +21,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 0 | 12h09 | ChatGPT | Correction de syntaxe | Gardée | | Pas d'erreur de compilation | `27a90d5` |
 | 1 | 12h12 | ChatGPT | Création de `test-r1.php` pour tester si R1 est validée | Gardée | | 30 février : REFUS — Les dates doivent être de vraies dates au format AAAA-MM-JJ. / départ = arrivée : REFUS — Le départ doit être strictement après l'arrivée./  arrivée passée: REFUS — L'arrivée ne peut pas être dans le passé. / arrivée aujourd hui: ACCEPTÉ / séjour normal: ACCEPTÉ | `27a90d5` |
 | 2 | 12h20 | ChatGPT | Création de `test-r3.php` pour tester si R3 est validée | Modifiée | Ajout du refus « bungalow inexistant » et de `enfants < 0`, non demandés littéralement par R3 mais nécessaires dès qu'on interroge la table dans `Validation.php` | Ylang 2/1 refus, Vanille 2/4 accepté, 2/5 refus, id 99 refus, 30/02 = refus date seul | `312b943` |
-| 3 | | | | | | | |
+| 3 | 13h00 | ChatGPT | Générer les commandes `curl` pour les jeux d'essais en Niveau 1 | Gardée | | Jeu d'essai | `` |
 
 ## Bilan personnel (trois à cinq lignes)
 

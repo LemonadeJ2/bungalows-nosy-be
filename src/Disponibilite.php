@@ -45,7 +45,7 @@ final class Disponibilite
         $conflits = (int) $stmt->fetchColumn();
 
         if ($conflits > 0) {
-            return ['Le bungalow n\'est pas disponible sur cette p�riode (occup� ou ferm�).'];
+            return ['Le bungalow n\'est pas disponible sur cette période (occupé ou fermé).'];
         }
 
         return [];

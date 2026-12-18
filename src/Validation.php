@@ -9,7 +9,7 @@ final class Validation
 {
     public static function verifier(array $demande, string $jour, PDO $db): array
     {
-        // R1
+        // R1 : vraies dates, arrivée pas dans le passé, départ strictement après
         $dArrivee = Dates::lire((string) $demande['arrivee']);
         $dDepart = Dates::lire((string) $demande['depart']);
         $dJour = Dates::lire($jour);
@@ -30,8 +30,16 @@ final class Validation
             $erreurs[] = "Le départ doit être strictement après l'arrivée.";
         }
 
+        // R4 : 30 nuits au plus, au moins un adulte
+        $nuits = Dates::ecartJours((string) $demande['arrivee'], (string) $demande['depart']);
+        if ($nuits > 30) {
+            $erreurs[] = 'Un séjour ne peut pas dépasser 30 nuits (' . $nuits . ' nuits).';
+        }
+        if ((int) $demande['adultes'] < 1) {
+            $erreurs[] = 'Il faut au moins un adulte.';
+        }
 
-        // R3
+        // R3 : capacité, 2 enfants = 1 place, arrondi supérieur
         $id = (int) $demande['id_bungalow'];
         $adultes = (int) $demande['adultes'];
         $enfants = (int) $demande['enfants'];
