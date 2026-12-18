@@ -137,6 +137,9 @@ Flight::route('POST /reserver', function (): void {
             'reservable' => false,
         ],
         'message' => ['type' => 'erreur', 'texte' => $resultatReservation['message']],
+    ]);
+});
+
 Flight::route('POST /annuler/@id', function (string $id): void {
     $id = (int) $id;
     $db = Base::ouvrir();
