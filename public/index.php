@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
@@ -8,6 +9,7 @@ use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\Validation;
 use Bungalows\Tarif;
+use Bungalows\Dates;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -85,25 +87,44 @@ Flight::route('POST /devis', function (): void {
     ];
 
     if ($erreurs === []) {
-        // R5
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $nbNuits = count($nuits);
+
         $resultat['detail'] = Tarif::detailNuits(
             $db,
             $saisie['id_bungalow'],
             $saisie['arrivee'],
             $saisie['depart']
         );
+        $sousTotal = Tarif::sousTotal(
+            $db,
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+
+        // R8 + R9 + R10 (Dev B)
+        $remiseDuree = Tarif::remiseDuree($nbNuits, $sousTotal);
+        $nbSejoursTermines = Tarif::nbSejoursTermines($db, $saisie['email'], $jour);
+        $remiseFidelite = Tarif::remiseFidelite(
+            $nbSejoursTermines,
+            Tarif::contientHauteSaison($nuits),
+            $sousTotal
+        );
+        $remise = Tarif::choisirRemise($remiseDuree, $remiseFidelite);
+        $net = $sousTotal - $remise['montant'];
+
+        $libelleRemise = 'aucune';
+        if ($remise['pourcentage'] > 0) {
+            $libelleRemise = $remise['type'] . ' ' . $remise['pourcentage'] . ' % (-' . number_format($remise['montant'], 0, ',', ' ') . ' Ar)';
+        }
+
         $resultat['lignes'] = [
             ['Statut', 'Demande acceptable'],
-            ['Nombre de nuits', count($resultat['detail'])],
-            [
-                'Sous-total (saisons + week-end)',
-                Tarif::sousTotal(
-                    $db,
-                    $saisie['id_bungalow'],
-                    $saisie['arrivee'],
-                    $saisie['depart']
-                )
-            ],
+            ['Nombre de nuits', $nbNuits],
+            ['Sous-total (saisons)', $sousTotal],
+            ['Remise', $libelleRemise],
+            ['Net', $net],
         ];
     }
 
