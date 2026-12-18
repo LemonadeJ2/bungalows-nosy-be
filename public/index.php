@@ -10,6 +10,7 @@ use Bungalows\Disponibilite;
 use Bungalows\Validation;
 use Bungalows\Tarif;
 use Bungalows\Dates;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -135,14 +136,73 @@ Flight::route('POST /devis', function (): void {
             ['Total', $total],
             ['Acompte à verser', $acompte],
         ];
-        
+
     }
 
     page(['saisie' => $saisie, 'resultat' => $resultat, 'jour' => $jour]);
 });
 
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $id = (int) $id;
+    $db = Base::ouvrir();
+    $jour = jourDuFormulaire();
+
+    if (Dates::lire($jour) === null) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Date d’annulation invalide.'], 'jour' => $jour]);
+        return;
+    }
+
+    $stmt = $db->prepare('SELECT * FROM reservation WHERE id = ?');
+    $stmt->execute([$id]);
+    $reservation = $stmt->fetch();
+
+    if ($reservation === false) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Réservation inconnue.'], 'jour' => $jour]);
+        return;
+    }
+    if ($reservation['statut'] === 'ANNULEE') {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Réservation déjà annulée.'], 'jour' => $jour]);
+        return;
+    }
+    if ($jour >= $reservation['depart']) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Annulation impossible : le séjour est terminé.'], 'jour' => $jour]);
+        return;
+    }
+
+    $jours = Annulation::joursAvantArrivee($jour, $reservation['arrivee']);
+    // R14 : passer Tarif::estHauteSaison($reservation['arrivee']) en second argument
+    $pourcentage = Annulation::pourcentagePenalite($jours);
+    $penalite = Annulation::penalite((int) $reservation['net'], $pourcentage);
+    $remboursement = Annulation::remboursement((int) $reservation['verse'], $penalite);
+    $reste = Annulation::resteDu((int) $reservation['verse'], $penalite);
+
+    $update = $db->prepare(
+        'UPDATE reservation
+            SET statut = \'ANNULEE\', penalite = :penalite,
+                remboursement = :remboursement, annulee_le = :jour
+          WHERE id = :id'
+    );
+    $update->execute([
+        ':penalite' => $penalite,
+        ':remboursement' => $remboursement,
+        ':jour' => $jour,
+        ':id' => $id,
+    ]);
+
+    page([
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Annulation enregistrée le ' . $jour . ' : pénalité '
+                . number_format($penalite, 0, ',', ' ') . ' Ar (' . $pourcentage . ' %), remboursement '
+                . number_format($remboursement, 0, ',', ' ') . ' Ar, reste dû '
+                . number_format($reste, 0, ',', ' ') . ' Ar.',
+        ],
+        'jour' => $jour,
+    ]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+
 
 Flight::start();
