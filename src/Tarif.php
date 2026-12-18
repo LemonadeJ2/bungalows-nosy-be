@@ -22,6 +22,11 @@ final class Tarif
     private const TAXE_PAR_ADULTE_PAR_NUIT = 2000;
     private const TAXE_NUITS_MAX = 7;
 
+    // R12
+    private const ACOMPTE_TAUX = 30;
+    private const ACOMPTE_MILLIER = 1000;
+    private const ACOMPTE_SEUIL_JOURS = 7;
+
     // =========================================================
     // Dev A (R5, R6, R7) : prix des nuits / sous-total
     // =========================================================
@@ -178,5 +183,23 @@ final class Tarif
     {
         $nuitsTaxees = min($nbNuits, self::TAXE_NUITS_MAX);
         return self::TAXE_PAR_ADULTE_PAR_NUIT * $nbAdultes * $nuitsTaxees;
+    }
+
+    //R12
+    public static function acompte(int $net, string $arrivee, string $jour): int
+    {
+        $joursAvantArrivee = Dates::ecartJours($jour, $arrivee);
+        if ($joursAvantArrivee < self::ACOMPTE_SEUIL_JOURS) {
+            return $net;
+        }
+
+        $montant = intdiv($net * self::ACOMPTE_TAUX, 100);
+        $montant = intdiv($montant + self::ACOMPTE_MILLIER - 1, self::ACOMPTE_MILLIER) * self::ACOMPTE_MILLIER;
+
+        if ($montant > $net) {
+            $montant = $net;
+        }
+
+        return $montant;
     }
 }

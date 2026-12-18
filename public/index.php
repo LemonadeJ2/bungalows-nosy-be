@@ -118,6 +118,8 @@ Flight::route('POST /devis', function (): void {
         $taxe = Tarif::taxeSejour((int) $saisie['adultes'], $nbNuits);
         $total = $net + $taxe;
 
+        $acompte = Tarif::acompte($net, $saisie['arrivee'], $jour);
+
         $libelleRemise = 'aucune';
         if ($remise['pourcentage'] > 0) {
             $libelleRemise = $remise['type'] . ' ' . $remise['pourcentage'] . ' % (-' . number_format($remise['montant'], 0, ',', ' ') . ' Ar)';
@@ -129,8 +131,9 @@ Flight::route('POST /devis', function (): void {
             ['Sous-total (saisons)', $sousTotal],
             ['Remise', $libelleRemise],
             ['Net', $net],
-            ['Taxe de s�jour', $taxe],
+            ['Taxe de séjour', $taxe],
             ['Total', $total],
+            ['Acompte à verser', $acompte],
         ];
         
     }
