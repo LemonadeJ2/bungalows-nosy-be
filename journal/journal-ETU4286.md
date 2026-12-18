@@ -20,7 +20,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 12:04 | 1 | Disponibilité d'un bungalow | f2c3254` | Ylang (refus)  | le refus des nuits en commun n'est pas encore pris en charge|
 | 2 | 12:30 | 1 | Controle de disponibilité du bungalow | `a195bb8` | Ylang	12 → 16 janvier 2027 | |
-| 3 | | | | | | |
+| 3 | 12:50 | 1 | Création Route Post pour le test dans le navigateur | `e357413` | Ylang 2/0 14/01/27 -> 16/01/27 | le post n'est pas totalement fonctionnel |
 
 ## Relectures croisées
 
