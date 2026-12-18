@@ -15,6 +15,13 @@
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+| Classe | Rôle |
+|---|---|
+| `Bungalows\Base` | Connexion SQLite fournie (`ouvrir()`, `enMemoire()`) |
+| `Bungalows\Dates` | Lecture des dates, écart en jours, liste des nuits (fourni) |
+| `Bungalows\Validation` | R1, R3, R4 : liste des refus d'une demande (Personne A) |
+| `Bungalows\Disponibilite` | R2 : requête SQL de comptage des conflits (Personne B) |
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |

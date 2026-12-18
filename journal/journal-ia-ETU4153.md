@@ -18,8 +18,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
+| 0 | 12h09 | ChatGPT | Correction de syntaxe | Gardée | | Pas d'erreur de compilation | `` |
+| 1 | 12h12 | ChatGPT | Création de `test-r1.php` pour tester si R1 est validée | Gardée | | 30 février : REFUS — Les dates doivent être de vraies dates au format AAAA-MM-JJ. / départ = arrivée : REFUS — Le départ doit être strictement après l'arrivée./  arrivée passée: REFUS — L'arrivée ne peut pas être dans le passé. / arrivée aujourd hui: ACCEPTÉ / séjour normal: ACCEPTÉ | `` |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
