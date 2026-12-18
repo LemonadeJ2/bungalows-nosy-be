@@ -22,7 +22,6 @@ final class Reservation
             $nbSejoursTermines,
             Tarif::contientHauteSaison($nuits),
             $sousTotal
-
         ); // R9 : non applicable si une nuit est en haute saison
         $remise = Tarif::choisirRemise($remiseDuree, $remiseFidelite); // R10
         $net = $sousTotal - $remise['montant'];
@@ -44,29 +43,34 @@ final class Reservation
         ];
     }
 
-
     public static function reserver(PDO $db, array $saisie, string $jour): array
     {
         // R1, R3, R4 (revalidation serveur)
         $erreurs = Validation::verifier($saisie, $jour, $db);
         if ($erreurs !== []) {
-            return ['ok' => false, 'message' => 'R�servation refus�e.', 'erreurs' => $erreurs];
+            return ['ok' => false, 'message' => 'Réservation refusée.', 'erreurs' => $erreurs];
         }
 
+        // R7 : contrôlé seulement si la demande est valide (§2.4), peut se cumuler avec R2
+        $erreursR7 = Validation::verifierSejourMinimal($saisie);
 
-        $db->exec('BEGIN IMMEDIATE'); 
+        $db->exec('BEGIN IMMEDIATE'); // R15 : verrouillage dès le début
         try {
-            $erreurs = Disponibilite::estLibre(
+            // R2 : disponibilité vérifiée dans la même transaction que l'insertion
+            $erreursR2 = Disponibilite::estLibre(
                 $db,
                 (int) $saisie['id_bungalow'],
                 (string) $saisie['arrivee'],
                 (string) $saisie['depart']
             );
+
+            $erreurs = array_merge($erreursR7, $erreursR2);
             if ($erreurs !== []) {
                 $db->exec('ROLLBACK');
-                return ['ok' => false, 'message' => 'R�servation refus�e.', 'erreurs' => $erreurs];
+                return ['ok' => false, 'message' => 'Réservation refusée.', 'erreurs' => $erreurs];
             }
 
+            // Recalcul complet côté serveur (R5-R12, dont R9 fidélité)
             $devis = self::calculerDevis($db, $saisie, $jour);
 
             $stmt = $db->prepare(
@@ -85,14 +89,14 @@ final class Reservation
                 ':enfants' => (int) $saisie['enfants'],
                 ':net' => $devis['net'],
                 ':taxe' => $devis['taxe'],
-                ':verse' => $devis['acompte'], // acompte consid�r� comme vers�
+                ':verse' => $devis['acompte'], // acompte considéré comme versé
                 ':cree_le' => $jour,
             ]);
 
             $db->exec('COMMIT');
             return [
                 'ok' => true,
-                'message' => 'R�servation enregistr�e. Acompte vers� : ' . number_format($devis['acompte'], 0, ',', ' ') . ' Ar.',
+                'message' => 'Réservation enregistrée. Acompte versé : ' . number_format($devis['acompte'], 0, ',', ' ') . ' Ar.',
                 'erreurs' => [],
             ];
         } catch (Throwable $e) {

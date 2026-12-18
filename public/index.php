@@ -65,13 +65,16 @@ Flight::route('POST /devis', function (): void {
 
     $erreurs = Validation::verifier($saisie, $jour, $db);
     if ($erreurs === []) {
-        // TODO (Dev A / R7) : contr�ler le s�jour minimal ici si la demande est valide.
-        $erreurs = array_merge($erreurs, Disponibilite::estLibre(
+        // R7 (séjour minimal) et R2 (disponibilité) : contrôlés seulement si la demande est valide,
+        // et peuvent s'afficher ensemble (§2.4).
+        $erreursR7 = Validation::verifierSejourMinimal($saisie);
+        $erreursR2 = Disponibilite::estLibre(
             $db,
             $saisie['id_bungalow'],
             $saisie['arrivee'],
             $saisie['depart']
-        ));
+        );
+        $erreurs = array_merge($erreursR7, $erreursR2);
     }
 
     $resultat = [
@@ -97,9 +100,9 @@ Flight::route('POST /devis', function (): void {
             ['Sous-total (saisons)', $devis['sousTotal']],
             ['Remise', $libelleRemise],
             ['Net', $devis['net']],
-            ['Taxe de s�jour', $devis['taxe']],
+            ['Taxe de séjour', $devis['taxe']],
             ['Total', $devis['total']],
-            ['Acompte � verser', $devis['acompte']],
+            ['Acompte à verser', $devis['acompte']],
         ];
         $resultat['reservable'] = true;
     }
@@ -135,8 +138,8 @@ Flight::route('POST /reserver', function (): void {
         'message' => ['type' => 'erreur', 'texte' => $resultatReservation['message']],
     ]);
 });
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
