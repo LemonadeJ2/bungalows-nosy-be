@@ -18,9 +18,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 12:04 | 1 | Disponibilité d'un bungalow | f2c3254` | Ylang (refus)  | le refus des nuits en commun n'est pas encore pris en charge|
+| 1 | 12:04 | 1 | Disponibilité d'un bungalow | `f2c3254` | Ylang (refus)  | le refus des nuits en commun n'est pas encore pris en charge|
 | 2 | 12:30 | 1 | Controle de disponibilité du bungalow | `a195bb8` | Ylang	12 → 16 janvier 2027 | |
 | 3 | 12:50 | 1 | Création Route Post pour le test dans le navigateur | `e357413` | Ylang 2/0 14/01/27 -> 16/01/27 | le post n'est pas totalement fonctionnel |
+| 4 | 18/12 14:11 | 2 | Remise de longue durée (R8) | `904fcd3` | 7 nuits / sous-total 1 332 000 -> 10 % = 133 200 ; 14 nuits / 3 700 000 -> 15 % = 555 000 ; 3 nuits -> 0 % | Seuils/taux mis en constantes |
+| 5 | 18/12 14:27 | 2 | Remise fidélité et contrôle haute saison (R9, R10) | `c41e936` | Rakoto (2 séjours terminés) -> 5 % ; Faly (5) -> 8 % ; séjour avec nuit haute saison (13-18/07/2027) -> fidélité non applicable ; égalité -> longue durée retenue | Comptage en base (email normalisé, CONFIRMEE, depart <= jour) |
+| 6 | 18/12 14:31 | 2 | Affichage des remises dans le devis (R8-R10) | `e0918d5` | Vanille 08-15/02/2027 inconnu -> remise longue durée 10 % (133 200), net 1 198 800 ; faly même période -> durée 10 % retenue (R10) | R11/R12 (taxe, acompte) encore à faire |
+| 7 |   |   |   |   |   |   |
+
 
 ## Relectures croisées
 
