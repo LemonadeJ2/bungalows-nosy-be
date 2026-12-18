@@ -6,7 +6,11 @@ namespace Bungalows;
 use PDO;
 
 final class Tarif
-{
+{   
+    private const REMISE_DUREE_SEUIL_1 = 7;
+    private const REMISE_DUREE_TAUX_1 = 10;
+    private const REMISE_DUREE_SEUIL_2 = 14;
+    private const REMISE_DUREE_TAUX_2 = 15;
     // R5
     public static function coefficientSaison(string $nuit): int
     {
