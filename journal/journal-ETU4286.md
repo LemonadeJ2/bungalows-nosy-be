@@ -18,8 +18,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 12:04 | 1 | Disponibilité d'un bungalow | f2c3254 | Ylang (refus) 2/0 | le refus des nuits en commun n'est pas encore pris en charge|
-| 2 | | | | | | |
+| 1 | 12:04 | 1 | Disponibilité d'un bungalow | f2c3254` | Ylang (refus) 2/0 | le refus des nuits en commun n'est pas encore pris en charge|
+| 2 | 12:30 | 1 | Controle de disponibilité du bungalow | `a195bb8` | Ylang	12 → 16 janvier 2027 | |
 | 3 | | | | | | |
 
 ## Relectures croisées
