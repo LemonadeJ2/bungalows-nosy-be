@@ -11,6 +11,11 @@ final class Tarif
     private const REMISE_DUREE_TAUX_1 = 10;
     private const REMISE_DUREE_SEUIL_2 = 14;
     private const REMISE_DUREE_TAUX_2 = 15;
+
+    private const REMISE_FIDELITE_SEUIL_1 = 2;
+    private const REMISE_FIDELITE_TAUX_1 = 5;
+    private const REMISE_FIDELITE_SEUIL_2 = 5;
+    private const REMISE_FIDELITE_TAUX_2 = 8;
     // R5
     public static function coefficientSaison(string $nuit): int
     {
@@ -99,4 +104,54 @@ final class Tarif
 
         return $minimum;
     }
+
+    // R9 
+    public static function nbSejoursTermines(PDO $db, string $email, string $jour): int
+    {
+        $stmt = $db->prepare(
+            "SELECT COUNT(*)
+             FROM reservation
+             WHERE statut = 'CONFIRMEE'
+               AND depart <= :jour
+               AND LOWER(TRIM(email)) = LOWER(TRIM(:email))"
+        );
+        $stmt->bindValue(':jour', $jour, PDO::PARAM_STR);
+        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    public static function contientHauteSaison(array $nuits): bool
+    {
+        foreach ($nuits as $nuit) {
+            if (self::estHauteSaison($nuit)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static function remiseFidelite(int $nbSejoursTermines, bool $contientHauteSaison, int $sousTotal): array
+    {
+        $pourcentage = 0;
+
+        // R9 : non applicable si au moins une nuit du s�jour est en haute saison
+        if (!$contientHauteSaison) {
+            if ($nbSejoursTermines >= self::REMISE_FIDELITE_SEUIL_2) {
+                $pourcentage = self::REMISE_FIDELITE_TAUX_2;
+            } elseif ($nbSejoursTermines >= self::REMISE_FIDELITE_SEUIL_1) {
+                $pourcentage = self::REMISE_FIDELITE_TAUX_1;
+            }
+        }
+
+        return [
+            'type' => 'fid�lit�',
+            'pourcentage' => $pourcentage,
+            'montant' => self::montantRemise($sousTotal, $pourcentage),
+        ];
+    }
+
+
+
 }
