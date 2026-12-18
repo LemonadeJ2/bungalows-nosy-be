@@ -90,8 +90,7 @@ Flight::route('POST /devis', function (): void {
             ['Statut', 'Demande acceptable'],
             ['Nombre de nuits', count($resultat['detail'])],
             [
-                'Sous-total (saisons)',
-                Tarif::sousTotal(
+                 'Sous-total (saisons + week-end)', Tarif::sousTotal(
                     $db,
                     $saisie['id_bungalow'],
                     $saisie['arrivee'],

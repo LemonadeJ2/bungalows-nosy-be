@@ -33,6 +33,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 4 | R4 | Ylang, 10/02 → 13/03/2027 | Refus : 31 nuits > 30 (`Dates::ecartJours`) | `curl` avec ces dates |
 | 5 | R4 | Vanille, 0 adulte + 1 enfant | Refus « au moins un adulte », sans refus capacité | Jeu d'essai 0/1 |
 | 6 | R2 | Ylang, 14 → 16 janvier 2027 | Refus indisponible : une nuit commune avec Rasoa | Jeu d'essai du §3 |
+| 7 | R6 | Vanille, nuit du vendredi 05/02/2027 (basse) | 180 000 × 100 % × 120 % = 216 000 Ar | Jeu d'essai A du §4 |
+| 8 | R6 | Vanille, nuit du vendredi 16/07/2027 (haute) | 180 000 × 150 % × 120 % = 324 000 Ar | Jeu d'essai du §4 |
 
 ## Table de décision de l'annulation
 

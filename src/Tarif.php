@@ -31,10 +31,15 @@ final class Tarif
         return self::coefficientSaison($nuit) === 150;
     }
 
-    // R6 : à compléter
+    // R6
     public static function coefficientWeekEnd(string $nuit): int
     {
-        return 100;
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            return 100;
+        }
+        $numeroJour = (int) $date->format('N'); 
+        return ($numeroJour === 5 || $numeroJour === 6) ? 120 : 100;
     }
 
     // Formule R6 : base × saison% × week-end% / 10 000
