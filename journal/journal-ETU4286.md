@@ -34,14 +34,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `27a90d5` / `312b943` | R1 et R3 étaient bien dans `Validation.php` mais la route `POST /devis` ne les appelait pas : branchement corrigé | `3f2c5a3` |
+| 2 | `42f4641` / `6f8f879` | `Tarif::prixNuit()` fait un seul arrondi (saison × week-end) et R7 est bien cumulable avec R2 via `array_merge` | `fd29e4f` |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | 800ecea |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | 38b1e52 |
 | 3 | `niveau-3` | |

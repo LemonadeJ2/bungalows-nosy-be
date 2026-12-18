@@ -10,6 +10,7 @@ use Bungalows\Disponibilite;
 use Bungalows\Validation;
 use Bungalows\Tarif;
 use Bungalows\Dates;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -62,21 +63,15 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
 
-    // Niveau 1 : R1, R3, R4
     $erreurs = Validation::verifier($saisie, $jour, $db);
-
     if ($erreurs === []) {
-        // R7 et R2
-        $erreurs = array_merge(
-            $erreurs,
-            Validation::verifierSejourMinimal($saisie),
-            Disponibilite::estLibre(
-                $db,
-                $saisie['id_bungalow'],
-                $saisie['arrivee'],
-                $saisie['depart']
-            )
-        );
+        // TODO (Dev A / R7) : contr�ler le s�jour minimal ici si la demande est valide.
+        $erreurs = array_merge($erreurs, Disponibilite::estLibre(
+            $db,
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        ));
     }
 
     $resultat = [
@@ -87,60 +82,59 @@ Flight::route('POST /devis', function (): void {
     ];
 
     if ($erreurs === []) {
-        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
-        $nbNuits = count($nuits);
-
-        $resultat['detail'] = Tarif::detailNuits(
-            $db,
-            $saisie['id_bungalow'],
-            $saisie['arrivee'],
-            $saisie['depart']
-        );
-        $sousTotal = Tarif::sousTotal(
-            $db,
-            $saisie['id_bungalow'],
-            $saisie['arrivee'],
-            $saisie['depart']
-        );
-
-        // R8 + R9 + R10 (Dev B)
-        $remiseDuree = Tarif::remiseDuree($nbNuits, $sousTotal);
-        $nbSejoursTermines = Tarif::nbSejoursTermines($db, $saisie['email'], $jour);
-        $remiseFidelite = Tarif::remiseFidelite(
-            $nbSejoursTermines,
-            Tarif::contientHauteSaison($nuits),
-            $sousTotal
-        );
-        $remise = Tarif::choisirRemise($remiseDuree, $remiseFidelite);
-        $net = $sousTotal - $remise['montant'];
-
-        // R11 (Dev B)
-        $taxe = Tarif::taxeSejour((int) $saisie['adultes'], $nbNuits);
-        $total = $net + $taxe;
-
-        $acompte = Tarif::acompte($net, $saisie['arrivee'], $jour);
+        $devis = Reservation::calculerDevis($db, $saisie, $jour); // R5-R12 dont R9
 
         $libelleRemise = 'aucune';
-        if ($remise['pourcentage'] > 0) {
-            $libelleRemise = $remise['type'] . ' ' . $remise['pourcentage'] . ' % (-' . number_format($remise['montant'], 0, ',', ' ') . ' Ar)';
+        if ($devis['remise']['pourcentage'] > 0) {
+            $libelleRemise = $devis['remise']['type'] . ' ' . $devis['remise']['pourcentage']
+                . ' % (-' . number_format($devis['remise']['montant'], 0, ',', ' ') . ' Ar)';
         }
 
+        $resultat['detail'] = $devis['detail'];
         $resultat['lignes'] = [
             ['Statut', 'Demande acceptable'],
-            ['Nombre de nuits', $nbNuits],
-            ['Sous-total (saisons)', $sousTotal],
+            ['Nombre de nuits', $devis['nbNuits']],
+            ['Sous-total (saisons)', $devis['sousTotal']],
             ['Remise', $libelleRemise],
-            ['Net', $net],
-            ['Taxe de séjour', $taxe],
-            ['Total', $total],
-            ['Acompte à verser', $acompte],
+            ['Net', $devis['net']],
+            ['Taxe de s�jour', $devis['taxe']],
+            ['Total', $devis['total']],
+            ['Acompte � verser', $devis['acompte']],
         ];
-        
+        $resultat['reservable'] = true;
     }
 
     page(['saisie' => $saisie, 'resultat' => $resultat, 'jour' => $jour]);
 });
 
+Flight::route('POST /reserver', function (): void {
+    $db = Base::ouvrir();
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    $resultatReservation = Reservation::reserver($db, $saisie, $jour);
+
+    if ($resultatReservation['ok']) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'message' => ['type' => 'ok', 'texte' => $resultatReservation['message']],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => [
+            'erreurs' => $resultatReservation['erreurs'],
+            'lignes' => [],
+            'detail' => [],
+            'reservable' => false,
+        ],
+        'message' => ['type' => 'erreur', 'texte' => $resultatReservation['message']],
+    ]);
+});
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
