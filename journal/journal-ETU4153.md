@@ -31,7 +31,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `e357413` | Message avec accents cassés et `estLibre(): array` au lieu de `bool` ; corrigé localement, NOTES.md mis à jour | `3f2c5a3` || 2 | | | |
+| 1 | `e357413` | Message avec accents cassés et `estLibre(): array` au lieu de `bool` ; corrigé localement, NOTES.md mis à jour | `3f2c5a3` |
+| 2 | `904fcd3` (rebase `fee78bd`) | `remiseDuree()` et `montantRemise()` perdus au rebase sur R7, alors que `index.php` les appelait encore | `38b1e52` |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
@@ -39,5 +40,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `800ecea` |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | `38b1e52` |
 | 3 | `niveau-3` | |
