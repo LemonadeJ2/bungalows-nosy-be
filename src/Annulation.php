@@ -17,10 +17,10 @@ final class Annulation
         return Dates::ecartJours($jour, $arrivee);
     }
 
-    // R14
+    // R13 + R14 : seuils doublés si la nuit d'arrivée est en haute saison
     public static function pourcentagePenalite(int $joursAvant, bool $hauteSaison = false): int
     {
-        $facteur = 1;
+        $facteur = $hauteSaison ? 2 : 1;
 
         foreach (self::SEUILS as $palier) {
             if ($joursAvant >= $palier['depuis'] * $facteur) {

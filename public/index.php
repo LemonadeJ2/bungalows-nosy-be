@@ -170,8 +170,9 @@ Flight::route('POST /annuler/@id', function (string $id): void {
     }
 
     $jours = Annulation::joursAvantArrivee($jour, $reservation['arrivee']);
-    // R14 : passer Tarif::estHauteSaison($reservation['arrivee']) en second argument
-    $pourcentage = Annulation::pourcentagePenalite($jours);
+    // R14 : seule la nuit d'arrivée compte, pas le reste du séjour
+    $hauteSaison = Tarif::estHauteSaison((string) $reservation['arrivee']);
+    $pourcentage = Annulation::pourcentagePenalite($jours, $hauteSaison);
     $penalite = Annulation::penalite((int) $reservation['net'], $pourcentage);
     $remboursement = Annulation::remboursement((int) $reservation['verse'], $penalite);
     $reste = Annulation::resteDu((int) $reservation['verse'], $penalite);
