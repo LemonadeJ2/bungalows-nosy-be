@@ -108,6 +108,10 @@ Flight::route('POST /devis', function (): void {
         $remise = Tarif::choisirRemise($remiseDuree, $remiseFidelite);
         $net = $sousTotal - $remise['montant'];
 
+        // R11 (Dev B)
+        $taxe = Tarif::taxeSejour((int) $saisie['adultes'], $nbNuits);
+        $total = $net + $taxe;
+
         $libelleRemise = 'aucune';
         if ($remise['pourcentage'] > 0) {
             $libelleRemise = $remise['type'] . ' ' . $remise['pourcentage'] . ' % (-' . number_format($remise['montant'], 0, ',', ' ') . ' Ar)';
@@ -119,7 +123,10 @@ Flight::route('POST /devis', function (): void {
             ['Sous-total (saisons)', $sousTotal],
             ['Remise', $libelleRemise],
             ['Net', $net],
+            ['Taxe de s�jour', $taxe],
+            ['Total', $total],
         ];
+        
     }
 
     page(['saisie' => $saisie, 'resultat' => $resultat, 'jour' => $jour]);
