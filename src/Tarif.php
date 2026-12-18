@@ -38,7 +38,7 @@ final class Tarif
         if ($date === null) {
             return 100;
         }
-        $numeroJour = (int) $date->format('N'); 
+        $numeroJour = (int) $date->format('N');
         return ($numeroJour === 5 || $numeroJour === 6) ? 120 : 100;
     }
 
@@ -70,5 +70,29 @@ final class Tarif
             $total += $ligne[1];
         }
         return $total;
+    }
+
+    // R7 : 5 nuits autour du Nouvel An, sinon 3 en haute saison, sinon 1
+    public static function nuitsMinimales(string $arrivee, string $depart): int
+    {
+        $nuits = Dates::nuits($arrivee, $depart);
+        $minimum = 1;
+
+        // 24 décembre → 1er janvier inclus 
+        foreach ($nuits as $nuit) {
+            $md = substr($nuit, 5); 
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5; 
+            }
+        }
+
+        foreach ($nuits as $nuit) {
+            if (self::estHauteSaison($nuit)) {
+                $minimum = 3;
+                break;
+            }
+        }
+
+        return $minimum;
     }
 }

@@ -35,6 +35,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6 | R2 | Ylang, 14 → 16 janvier 2027 | Refus indisponible : une nuit commune avec Rasoa | Jeu d'essai du §3 |
 | 7 | R6 | Vanille, nuit du vendredi 05/02/2027 (basse) | 180 000 × 100 % × 120 % = 216 000 Ar | Jeu d'essai A du §4 |
 | 8 | R6 | Vanille, nuit du vendredi 16/07/2027 (haute) | 180 000 × 150 % × 120 % = 324 000 Ar | Jeu d'essai du §4 |
+| 9 | R7 | Vanille 24 → 27/12/2027 (3 nuits) | Refus : une nuit tombe le 24/12 → 5 nuits minimum | Jeu d'essai du §4 |
+| 10 | R7 | Vanille 14 → 16/07/2027 (2 nuits) | Refus : la nuit du 15 est en haute saison → 3 nuits minimum | Jeu d'essai du §4 |
+| 11 | R7 | Vanille 20 → 23/12/2027 (3 nuits) | Accepté : 20-22 décembre en basse saison → 1 nuit minimum | Jeu d'essai du §4 |
 
 ## Table de décision de l'annulation
 

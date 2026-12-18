@@ -60,15 +60,21 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
 
-    // Niveau 1 : R1, R3, R4 puis R2
+    // Niveau 1 : R1, R3, R4
     $erreurs = Validation::verifier($saisie, $jour, $db);
+
     if ($erreurs === []) {
-        $erreurs = array_merge($erreurs, Disponibilite::estLibre(
-            $db,
-            $saisie['id_bungalow'],
-            $saisie['arrivee'],
-            $saisie['depart']
-        ));
+        // R7 et R2
+        $erreurs = array_merge(
+            $erreurs,
+            Validation::verifierSejourMinimal($saisie),
+            Disponibilite::estLibre(
+                $db,
+                $saisie['id_bungalow'],
+                $saisie['arrivee'],
+                $saisie['depart']
+            )
+        );
     }
 
     $resultat = [
@@ -90,7 +96,8 @@ Flight::route('POST /devis', function (): void {
             ['Statut', 'Demande acceptable'],
             ['Nombre de nuits', count($resultat['detail'])],
             [
-                 'Sous-total (saisons + week-end)', Tarif::sousTotal(
+                'Sous-total (saisons + week-end)',
+                Tarif::sousTotal(
                     $db,
                     $saisie['id_bungalow'],
                     $saisie['arrivee'],

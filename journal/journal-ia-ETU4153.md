@@ -24,6 +24,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 13h00 | ChatGPT | Générer les commandes `curl` pour les jeux d'essais en Niveau 1 | Gardée | | Jeu d'essai | `3f2c5a3` |
 | 4 | 13h50 | ChatGPT | Corriger les erreurs de syntaxe et vérifier si mes formules correspondent aux exigences + commande de test | Gardée | | `curl` : 04/02 → 180 000, 16/07 → 270 000, 14→16/09 → 216 000 puis 270 000 | `42f4641` |
 | 5 | 14h10 | ChatGPT | Savoir si il existe un moyen d'assigner des lettres pour chaque jour de la semaine au lieu de faire un `ìf` | Gardée | | Résultats accurate lors des tests | `94f046a` |
+| 6 | 14h50 | ChatGPT | Requête SQL pour tester R2 + R7 | Gardée | | Vérification résultat dans navigateur | `` |
 
 ## Bilan personnel (trois à cinq lignes)
 

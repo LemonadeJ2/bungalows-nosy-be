@@ -61,4 +61,19 @@ final class Validation
 
         return $erreurs;
     }
+
+    // R7 : contrôlé seulement si la demande est déjà valide 
+    public static function verifierSejourMinimal(array $demande): array
+    {
+        $arrivee = (string) $demande['arrivee'];
+        $depart = (string) $demande['depart'];
+        $minimum = Tarif::nuitsMinimales($arrivee, $depart);
+        $nuits = count(Dates::nuits($arrivee, $depart));
+
+        if ($nuits < $minimum) {
+            return ['Séjour trop court : ' . $minimum . ' nuits minimum pour cette période (' . $nuits . ' demandées).'];
+        }
+
+        return [];
+    }
 }
