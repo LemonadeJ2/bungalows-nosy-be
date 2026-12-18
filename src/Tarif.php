@@ -146,6 +146,15 @@ final class Tarif
         ];
     }
 
+    //R10
+    public static function choisirRemise(array $remiseDuree, array $remiseFidelite): array
+    {
+        // La plus forte ; en cas d'égalité, la remise de longue durée est retenue.
+        if ($remiseFidelite['pourcentage'] > $remiseDuree['pourcentage']) {
+            return $remiseFidelite;
+        }
 
+        return $remiseDuree;
+    }
 
 }
