@@ -57,6 +57,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 3. Non applicable signifie qu'il n'est pas possible d'appliquer une remise sur le jour choisit, tant dis que non cummulable signifie qu'on ne peut appliquer qu'une seule remise meme si en théorie on peut etre éligible à d'autre
 4. la taxe de séjour est de 2 000 Ar par adulte et par nuit, comptée sur les 7 premières nuits seulement
 5. Une arrivée le 15/07/2027 est en haute saison : R14 double les seuils, donc 13 jours avant tombent dans la tranche 4-13 → 70 %. Une arrivée le 14/07 est en saison moyenne : les seuils normaux s'appliquent, 13 jours tombent dans 7-13 → 30 %. Seule la nuit d'arrivée est examinée.
+6. Supprimer la ligne avec `DELETE` ferait disparaître la trace de l'annulation alors que la gérante veut seulement libérer le bungalow. Deux informations perdues : (1) les montants `penalite` et `remboursement` calculés selon R13/R14, nécessaires pour la comptabilité et pour expliquer le montant au client ; (2) la date `annulee_le` et le statut `ANNULEE`, qui prouvent que le séjour a été annulé et permettent à R9 de ne pas le compter comme séjour terminé. La suppression logique libère bien le bungalow puisque `Disponibilite` ne compte que les réservations `CONFIRMEE`, tout en gardant l'historique.
+
 
 ## Bogue le plus instructif
 
