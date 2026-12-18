@@ -38,6 +38,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 9 | R7 | Vanille 24 → 27/12/2027 (3 nuits) | Refus : une nuit tombe le 24/12 → 5 nuits minimum | Jeu d'essai du §4 |
 | 10 | R7 | Vanille 14 → 16/07/2027 (2 nuits) | Refus : la nuit du 15 est en haute saison → 3 nuits minimum | Jeu d'essai du §4 |
 | 11 | R7 | Vanille 20 → 23/12/2027 (3 nuits) | Accepté : 20-22 décembre en basse saison → 1 nuit minimum | Jeu d'essai du §4 |
+| 12 | R14 | Arrivée 15/08/2027 annulée le 28/07 (13 jours) | Haute saison : seuil doublé → 70 %, pénalité 1 020 600 Ar | Jeu d'essai du §5 |
+| 13 | R14 | Arrivée 10/02/2027 annulée le 28/01 (13 jours) | Basse saison → 30 %, pénalité 136 800 Ar | Jeu d'essai Rakoto |
 
 ## Table de décision de l'annulation
 
@@ -54,6 +56,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 2. Le jour du départ, le bungalow est libéré le matin et la nuit a déjà été payée par le premier client : un autre client peut arriver ce même jour sans nuit commune. Exemple réel : Rakoto part d'Ylang le 14/01/2027 et Rasoa y arrive le 14/01/2027 — accepté.
 3. Non applicable signifie qu'il n'est pas possible d'appliquer une remise sur le jour choisit, tant dis que non cummulable signifie qu'on ne peut appliquer qu'une seule remise meme si en théorie on peut etre éligible à d'autre
 4. la taxe de séjour est de 2 000 Ar par adulte et par nuit, comptée sur les 7 premières nuits seulement
+5. Une arrivée le 15/07/2027 est en haute saison : R14 double les seuils, donc 13 jours avant tombent dans la tranche 4-13 → 70 %. Une arrivée le 14/07 est en saison moyenne : les seuils normaux s'appliquent, 13 jours tombent dans 7-13 → 30 %. Seule la nuit d'arrivée est examinée.
+6. Supprimer la ligne avec `DELETE` ferait disparaître la trace de l'annulation alors que la gérante veut seulement libérer le bungalow. Deux informations perdues : (1) les montants `penalite` et `remboursement` calculés selon R13/R14, nécessaires pour la comptabilité et pour expliquer le montant au client ; (2) la date `annulee_le` et le statut `ANNULEE`, qui prouvent que le séjour a été annulé et permettent à R9 de ne pas le compter comme séjour terminé. La suppression logique libère bien le bungalow puisque `Disponibilite` ne compte que les réservations `CONFIRMEE`, tout en gardant l'historique.
+
 
 ## Bogue le plus instructif
 

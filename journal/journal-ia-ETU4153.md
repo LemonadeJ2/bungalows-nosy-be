@@ -25,14 +25,15 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 13h50 | ChatGPT | Corriger les erreurs de syntaxe et vérifier si mes formules correspondent aux exigences + commande de test | Gardée | | `curl` : 04/02 → 180 000, 16/07 → 270 000, 14→16/09 → 216 000 puis 270 000 | `42f4641` |
 | 5 | 14h10 | ChatGPT | Savoir si il existe un moyen d'assigner des lettres pour chaque jour de la semaine au lieu de faire un `ìf` | Gardée | | Résultats accurate lors des tests | `94f046a` |
 | 6 | 14h50 | ChatGPT | Requête SQL pour tester R2 + R7 | Gardée | | Vérification résultat dans navigateur | `6f8f879` |
+| 7 | 15h30 | ChatGPT | Générer le contenu de la route d'annulation dans `index.php` | Gardée | |  7 curl du jeu d'essai Rakoto, base recréée à chaque fois | `af50dec` |
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
 2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R1, R3, R4, R6, R7
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
