@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Disponibilite;
 use Bungalows\Validation;
+use Bungalows\Tarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -59,10 +60,8 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
 
-    // R1, R3, R4 : on refuse d'abord toute demande invalide
+    // Niveau 1 : R1, R3, R4 puis R2
     $erreurs = Validation::verifier($saisie, $jour, $db);
-
-    // R2 : disponibilité uniquement si la demande est valide 
     if ($erreurs === []) {
         $erreurs = array_merge($erreurs, Disponibilite::estLibre(
             $db,
@@ -80,7 +79,26 @@ Flight::route('POST /devis', function (): void {
     ];
 
     if ($erreurs === []) {
-        $resultat['lignes'] = [['Statut', 'Demande acceptable']];
+        // R5
+        $resultat['detail'] = Tarif::detailNuits(
+            $db,
+            $saisie['id_bungalow'],
+            $saisie['arrivee'],
+            $saisie['depart']
+        );
+        $resultat['lignes'] = [
+            ['Statut', 'Demande acceptable'],
+            ['Nombre de nuits', count($resultat['detail'])],
+            [
+                'Sous-total (saisons)',
+                Tarif::sousTotal(
+                    $db,
+                    $saisie['id_bungalow'],
+                    $saisie['arrivee'],
+                    $saisie['depart']
+                )
+            ],
+        ];
     }
 
     page(['saisie' => $saisie, 'resultat' => $resultat, 'jour' => $jour]);

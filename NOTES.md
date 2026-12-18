@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | Validation de la demande | Disponibilité |
-| 2 | | |
+| 2 | Saisons, week-end, jour minimal | Remises, taxe, accompte |
 | 3 | | |
 
 ## Architecture choisie
@@ -21,6 +21,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | `Bungalows\Dates` | Lecture des dates, écart en jours, liste des nuits (fourni) |
 | `Bungalows\Validation` | R1, R3, R4 : liste des refus d'une demande (Personne A) |
 | `Bungalows\Disponibilite` | R2 : requête SQL de comptage des conflits; renvoie la liste des refus (Personne B) |
+| `Bungalows\Tarif` | R5/R6 : coefficient saison × week-end, `prixNuit()` et `sousTotal()` utilisés par B |
 
 ## Cas limites repérés (au moins 5)
 
