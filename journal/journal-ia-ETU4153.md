@@ -26,6 +26,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 5 | 14h10 | ChatGPT | Savoir si il existe un moyen d'assigner des lettres pour chaque jour de la semaine au lieu de faire un `ìf` | Gardée | | Résultats accurate lors des tests | `94f046a` |
 | 6 | 14h50 | ChatGPT | Requête SQL pour tester R2 + R7 | Gardée | | Vérification résultat dans navigateur | `6f8f879` |
 | 7 | 15h30 | ChatGPT | Générer le contenu de la route d'annulation dans `index.php` | Gardée | |  7 curl du jeu d'essai Rakoto, base recréée à chaque fois | `af50dec` |
+| 8 | 17h20 | ChatGPT | Quoi ajouter pour remplir les demandes de Bonus A | Modifiée | J'ai placé la recherche dans `Disponibilite` et affiché le résultat même en cas de refus, en protégeant `Dates::ecartJours()` avec `Dates::lire()` | 2 curl + test fermeture d'un an | `` |
 
 ## Bilan personnel (trois à cinq lignes)
 

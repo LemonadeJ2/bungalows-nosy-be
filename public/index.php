@@ -78,9 +78,32 @@ Flight::route('POST /devis', function (): void {
         $erreurs = array_merge($erreursR7, $erreursR2);
     }
 
+    // Bonus A 
+    $datesValides = Dates::lire($saisie['arrivee']) !== null
+        && Dates::lire($saisie['depart']) !== null
+        && Dates::lire($jour) !== null;
+    $nuitsDemandees = $datesValides
+        ? Dates::ecartJours($saisie['arrivee'], $saisie['depart'])
+        : 0;
+
+    $prochaine = null;
+    if ($nuitsDemandees > 0) {
+        $debutRecherche = max($saisie['arrivee'], $jour); 
+        $prochaine = Disponibilite::prochaineArriveeLibre(
+            $db,
+            $saisie['id_bungalow'],
+            $debutRecherche,
+            $nuitsDemandees
+        );
+    }
+
+    $texteProchaine = $prochaine === null
+        ? 'aucune dans un an'
+        : $prochaine . ' (' . $nuitsDemandees . ' nuits)';
+
     $resultat = [
         'erreurs' => $erreurs,
-        'lignes' => [],
+        'lignes' => [['Prochaine arrivée libre', $texteProchaine]],
         'detail' => [],
         'reservable' => false,
     ];
@@ -95,7 +118,7 @@ Flight::route('POST /devis', function (): void {
         }
 
         $resultat['detail'] = $devis['detail'];
-        $resultat['lignes'] = [
+        $resultat['lignes'] = array_merge($resultat['lignes'], [
             ['Statut', 'Demande acceptable'],
             ['Nombre de nuits', $devis['nbNuits']],
             ['Sous-total (saisons)', $devis['sousTotal']],
@@ -104,7 +127,7 @@ Flight::route('POST /devis', function (): void {
             ['Taxe de séjour', $devis['taxe']],
             ['Total', $devis['total']],
             ['Acompte à verser', $devis['acompte']],
-        ];
+        ]);
         $resultat['reservable'] = true;
     }
 
