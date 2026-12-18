@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11:45 | ChatGpt | peux tu voir ce qui ne fonctionne pas dans cette requete et me dire la version correcte | gardée | les conditions du depart et de l arrivé a été remplacer  | Ylang 2/0 | f2c3254 |
-| 2 | | | | | | | |
+| 2 | 15:00 | Chatgpt | Recherche sur l'implémentation du calcul de la taxe de séjour (R11) | Gardée | `taxeSejour()` avec constantes (2000 Ar/adulte/nuit, plafonné à 7 nuits) et affichage Taxe/Total dans la route |  | `3ceba8b` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)

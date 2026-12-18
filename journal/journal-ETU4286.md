@@ -24,7 +24,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 14:11 | 2 | Remise de longue durée (R8) | `904fcd3` | 7 nuits / sous-total 1 332 000 -> 10 % = 133 200 ; 14 nuits / 3 700 000 -> 15 % = 555 000 ; 3 nuits -> 0 % | Seuils/taux mis en constantes |
 | 5 | 18/12 14:27 | 2 | Remise fidélité et contrôle haute saison (R9, R10) | `c41e936` | Rakoto (2 séjours terminés) -> 5 % ; Faly (5) -> 8 % ; séjour avec nuit haute saison (13-18/07/2027) -> fidélité non applicable ; égalité -> longue durée retenue | Comptage en base (email normalisé, CONFIRMEE, depart <= jour) |
 | 6 | 18/12 14:31 | 2 | Affichage des remises dans le devis (R8-R10) | `e0918d5` | Vanille 08-15/02/2027 inconnu -> remise longue durée 10 % (133 200), net 1 198 800 ; faly même période -> durée 10 % retenue (R10) | R11/R12 (taxe, acompte) encore à faire |
-| 7 |   |   |   |   |   |   |
+| 7 | 18/12 15:05 | 2 | Ajout de la taxe de séjour (R11) | `3ceba8b` | 2 adultes x 3 nuits = 12 000 Ar ; 3 adultes x 5 nuits (cas D) = 30 000 Ar ; 2 adultes x 14 nuits plafonné à 7 (cas F) = 28 000 Ar | Taxe calculée sur les 7 premières nuits, enfants exonérés, non remisée ; R12 (acompte) reste à faire |
 
 
 ## Relectures croisées
