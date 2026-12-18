@@ -12,7 +12,8 @@ final class Disponibilite
         PDO $db,
         int $idBungalow,
         string $arrivee,
-        string $depart
+        string $depart,
+        ?int $ignorerReservationId = null
     ): array {
         $sql = 'SELECT (
             SELECT COUNT(*)
@@ -21,6 +22,7 @@ final class Disponibilite
               AND statut = \'CONFIRMEE\'
               AND arrivee < :depart_r
               AND :arrivee_r < depart
+              AND (:ignorer_null = 1 OR id <> :ignorer_id)
         ) + (
             SELECT COUNT(*)
             FROM fermeture
@@ -33,6 +35,8 @@ final class Disponibilite
         $stmt->bindValue(':id_bungalow_r', $idBungalow, PDO::PARAM_INT);
         $stmt->bindValue(':depart_r', $depart, PDO::PARAM_STR);
         $stmt->bindValue(':arrivee_r', $arrivee, PDO::PARAM_STR);
+        $stmt->bindValue(':ignorer_null', $ignorerReservationId === null ? 1 : 0, PDO::PARAM_INT);
+        $stmt->bindValue(':ignorer_id', $ignorerReservationId ?? 0, PDO::PARAM_INT);
         $stmt->bindValue(':id_bungalow_f', $idBungalow, PDO::PARAM_INT);
         $stmt->bindValue(':depart_f', $depart, PDO::PARAM_STR);
         $stmt->bindValue(':arrivee_f', $arrivee, PDO::PARAM_STR);
