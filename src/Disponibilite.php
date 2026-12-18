@@ -8,7 +8,7 @@ use PDO;
 final class Disponibilite
 {
 
-    public static function verifier(
+    public static function estLibre(
         PDO $db,
         int $idBungalow,
         string $arrivee,
