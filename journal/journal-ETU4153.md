@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAJAONARIMANANA Rovatiana
+**Numéro étudiant :** ETU4153
+**Binôme avec :** RAZAFINDRATSIRA Jérémie (ETU4286)
 
 ## Mode d'emploi
 
@@ -28,8 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `e357413` | Message de refus avec accents cassés et signature `estLibre(): array` au lieu de `bool` | `3f2c5a3` | Corrigé localement, NOTES.md mis à jour |
-| 2 | | | |
+| 1 | `e357413` | Message avec accents cassés et `estLibre(): array` au lieu de `bool` ; corrigé localement, NOTES.md mis à jour | `3f2c5a3` || 2 | | | |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi

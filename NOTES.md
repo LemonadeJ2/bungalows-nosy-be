@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Rovatiana RAJAONARIMANANA(A) et Jeremie RAZAFINDRATSIRA (B)
+**Binôme :** Rovatiana RAJAONARIMANANA (A) et Jeremie RAZAFINDRATSIRA (B)
 **Groupe / classe :** Groupe B / S5
 
 ## Répartition du travail
