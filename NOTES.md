@@ -1,13 +1,13 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Rovatiana RAJAONARIMANANA(A) et Jeremie RAZAFINDRATSIRA (B)
+**Groupe / classe :** Groupe B / S5
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | Validation de la demande | Disponibilité |
 | 2 | | |
 | 3 | | |
 
@@ -29,7 +29,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
+1. arrivee1 < depart2 AND depart1 > arrivee2
 2. 
 
 ## Bogue le plus instructif
