@@ -6,16 +6,26 @@ namespace Bungalows;
 use PDO;
 
 final class Tarif
-{   
+{
     private const REMISE_DUREE_SEUIL_1 = 7;
     private const REMISE_DUREE_TAUX_1 = 10;
     private const REMISE_DUREE_SEUIL_2 = 14;
     private const REMISE_DUREE_TAUX_2 = 15;
 
+    // R9 (remise de fidélité)
     private const REMISE_FIDELITE_SEUIL_1 = 2;
     private const REMISE_FIDELITE_TAUX_1 = 5;
     private const REMISE_FIDELITE_SEUIL_2 = 5;
     private const REMISE_FIDELITE_TAUX_2 = 8;
+
+    // R11 (taxe de séjour)
+    private const TAXE_PAR_ADULTE_PAR_NUIT = 2000;
+    private const TAXE_NUITS_MAX = 7;
+
+    // =========================================================
+    // Dev A (R5, R6, R7) : prix des nuits / sous-total
+    // =========================================================
+
     // R5
     public static function coefficientSaison(string $nuit): int
     {
@@ -105,7 +115,7 @@ final class Tarif
         return $minimum;
     }
 
-    // R9 
+    // R9
     public static function nbSejoursTermines(PDO $db, string $email, string $jour): int
     {
         $stmt = $db->prepare(
@@ -136,7 +146,7 @@ final class Tarif
     {
         $pourcentage = 0;
 
-        // R9 : non applicable si au moins une nuit du s�jour est en haute saison
+        // R9 : non applicable si au moins une nuit du séjour est en haute saison
         if (!$contientHauteSaison) {
             if ($nbSejoursTermines >= self::REMISE_FIDELITE_SEUIL_2) {
                 $pourcentage = self::REMISE_FIDELITE_TAUX_2;
@@ -146,13 +156,13 @@ final class Tarif
         }
 
         return [
-            'type' => 'fid�lit�',
+            'type' => 'fidélité',
             'pourcentage' => $pourcentage,
             'montant' => self::montantRemise($sousTotal, $pourcentage),
         ];
     }
 
-    //R10
+    // R10
     public static function choisirRemise(array $remiseDuree, array $remiseFidelite): array
     {
         // La plus forte ; en cas d'égalité, la remise de longue durée est retenue.
@@ -163,4 +173,10 @@ final class Tarif
         return $remiseDuree;
     }
 
+    // R11
+    public static function taxeSejour(int $nbAdultes, int $nbNuits): int
+    {
+        $nuitsTaxees = min($nbNuits, self::TAXE_NUITS_MAX);
+        return self::TAXE_PAR_ADULTE_PAR_NUIT * $nbAdultes * $nuitsTaxees;
+    }
 }
