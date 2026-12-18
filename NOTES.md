@@ -42,6 +42,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 11 | R7 | Vanille 20 → 23/12/2027 (3 nuits) | Accepté : 20-22 décembre en basse saison → 1 nuit minimum | Jeu d'essai du §4 |
 | 12 | R14 | Arrivée 15/08/2027 annulée le 28/07 (13 jours) | Haute saison : seuil doublé → 70 %, pénalité 1 020 600 Ar | Jeu d'essai du §5 |
 | 13 | R14 | Arrivée 10/02/2027 annulée le 28/01 (13 jours) | Basse saison → 30 %, pénalité 136 800 Ar | Jeu d'essai Rakoto |
+| 14 | Bonus A | Ylang 10 → 13/01/2027 (3 nuits, occupé) | Renvoie 2027-01-16 : le 14 est libre mais 14→17 chevauche Rasoa (jusqu'au 16) ; le 16 est un jour de départ autorisé | curl du jeu d'essai Bonus A |
+| 15 | Bonus A | Vanille 01 → 04/03/2027 (fermeture toiture) | Renvoie 2027-03-08, date de fin de fermeture | curl du jeu d'essai Bonus A |
 
 ## Table de décision de l'annulation
 

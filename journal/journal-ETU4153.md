@@ -25,6 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 14h50 | 2 | Séjour minimal (R7) et cumul R7+R2 | `6f8f879` | Vanille 24→27/12 : refus 5 nuits ; 14→16/07 : refus 3 nuits ; 20→23/12 : accepté ; Ylang test 24→26/12 : 2 refus ensemble | `Tarif::nuitsMinimales()` réutilise `estHauteSaison()` ; aucun `date()` caché |
 | 6 | 18/12 15h30 | 3 | Pénalité d'annulation (R13) | `af50dec` | Rakoto n°3 : 27/12 → 0 / 137 000 / 0 ; 03/01 → 136 800 / 200 / 0 ; 05/01 → 319 200 / 0 / 182 200 ; 12/01 → 456 000 / 0 / 319 000 ; refus départ et doublon | Suppression logique (UPDATE), `reste dû` affiché dans le message |
 | 7 | 18/12 16h48 | 3 | Doubling des seuils en haute saison (R14) | `44e7484` | Vanille 10→15/08 : 13/07 → 0 / 438 000 / 0 ; 28/07 → 1 020 600 / 0 / 582 600 ; 06/08 idem ; 07/08 → 1 458 000 / 0 / 1 020 000 ; Rakoto 28/12 → 30 % | Seule la nuit d'arrivée est testée via `Tarif::estHauteSaison()` |
+| 8 | 18/12 17h20 | Bonus | Prochaine arrivée libre (Bonus A) | `460c1a3` | Ylang 10→13/01 : refus + 2027-01-16 ; Vanille 01→04/03 : 2027-03-08 ; Baobab fermé un an : aucune dans un an | `estLibre()` réutilisé sur 365 dates ; `max(arrivee, jour)` évite une date passée |
 
 ## Relectures croisées
 
@@ -34,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `e357413` | Message avec accents cassés et `estLibre(): array` au lieu de `bool` ; corrigé localement, NOTES.md mis à jour | `3f2c5a3` |
 | 2 | `904fcd3` (rebase `fee78bd`) | `remiseDuree()` et `montantRemise()` perdus au rebase sur R7, alors que `index.php` les appelait encore | `38b1e52` |
-| 3 | | | |
+| 3 | `1f0f084` / `969ed1d` | `Reservation::reserver()` prend bien `BEGIN IMMEDIATE` avant `estLibre()` et l'INSERT, avec `COMMIT`/`ROLLBACK` garantis par le `try/catch` ; la fusion `d93270b` a restauré la fermeture manquante de la route `POST /reserver` (sinon `/annuler` était absorbée) | `d93270b` |
 
 ## Étiquettes de fin de niveau posées par moi
 
@@ -43,3 +44,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | `niveau-1` | `800ecea` |
 | 2 | `niveau-2` | `38b1e52` |
 | 3 | `niveau-3` | `d93270b` |
+| 4 | `bonusA` | `` |

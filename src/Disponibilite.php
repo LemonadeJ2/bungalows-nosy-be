@@ -50,4 +50,27 @@ final class Disponibilite
 
         return [];
     }
+
+    // Bonus A
+    public static function prochaineArriveeLibre(
+        PDO $db,
+        int $idBungalow,
+        string $debutRecherche,
+        int $nuits
+    ): ?string {
+        if (Dates::lire($debutRecherche) === null || $nuits <= 0) {
+            return null;
+        }
+
+        for ($i = 0; $i < 365; $i++) {
+            $arrivee = Dates::ajouter($debutRecherche, $i);
+            $depart = Dates::ajouter($arrivee, $nuits);
+
+            if (self::estLibre($db, $idBungalow, $arrivee, $depart) === []) {
+                return $arrivee;
+            }
+        }
+
+        return null;
+    }
 }
