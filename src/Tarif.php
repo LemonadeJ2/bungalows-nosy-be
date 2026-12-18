@@ -104,9 +104,9 @@ final class Tarif
 
         // 24 décembre → 1er janvier inclus 
         foreach ($nuits as $nuit) {
-            $md = substr($nuit, 5); 
+            $md = substr($nuit, 5);
             if ($md >= '12-24' || $md <= '01-01') {
-                return 5; 
+                return 5;
             }
         }
 
@@ -201,5 +201,28 @@ final class Tarif
         }
 
         return $montant;
+    }
+
+    // R8 (remise de longue durée) — restaurée après le rebase
+    public static function remiseDuree(int $nbNuits, int $sousTotal): array
+    {
+        $pourcentage = 0;
+        if ($nbNuits >= self::REMISE_DUREE_SEUIL_2) {
+            $pourcentage = self::REMISE_DUREE_TAUX_2;
+        } elseif ($nbNuits >= self::REMISE_DUREE_SEUIL_1) {
+            $pourcentage = self::REMISE_DUREE_TAUX_1;
+        }
+
+        return [
+            'type' => 'longue durée',
+            'pourcentage' => $pourcentage,
+            'montant' => self::montantRemise($sousTotal, $pourcentage),
+        ];
+    }
+
+    /** R10 : remise en ariary, arrondie à l'ariary le plus proche (0,5 vers le haut). */
+    public static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
     }
 }
