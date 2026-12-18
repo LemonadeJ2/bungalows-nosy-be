@@ -6,7 +6,11 @@ namespace Bungalows;
 use PDO;
 
 final class Tarif
-{
+{   
+    private const REMISE_DUREE_SEUIL_1 = 7;
+    private const REMISE_DUREE_TAUX_1 = 10;
+    private const REMISE_DUREE_SEUIL_2 = 14;
+    private const REMISE_DUREE_TAUX_2 = 15;
     // R5
     public static function coefficientSaison(string $nuit): int
     {
@@ -66,4 +70,26 @@ final class Tarif
         }
         return $total;
     }
+    
+    public static function remiseDuree(int $nbNuits, int $sousTotal): array
+    {
+        $pourcentage = 0;
+        if ($nbNuits >= self::REMISE_DUREE_SEUIL_2) {
+            $pourcentage = self::REMISE_DUREE_TAUX_2;
+        } elseif ($nbNuits >= self::REMISE_DUREE_SEUIL_1) {
+            $pourcentage = self::REMISE_DUREE_TAUX_1;
+        }
+
+        return [
+            'type' => 'longue durée',
+            'pourcentage' => $pourcentage,
+            'montant' => self::montantRemise($sousTotal, $pourcentage),
+        ];
+    }
+
+    public static function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
+
 }
