@@ -1,0 +1,49 @@
+<?php
+declare(strict_types=1);
+
+namespace Bungalows;
+
+use PDO;
+
+final class Disponibilite
+{
+
+    public static function verifier(
+        PDO $db,
+        int $idBungalow,
+        string $arrivee,
+        string $depart
+    ): array {
+        $sql = 'SELECT (
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE id_bungalow = :id_bungalow_r
+              AND statut = \'CONFIRMEE\'
+              AND arrivee < :depart_r
+              AND :arrivee_r < depart
+        ) + (
+            SELECT COUNT(*)
+            FROM fermeture
+            WHERE id_bungalow = :id_bungalow_f
+              AND debut < :depart_f
+              AND :arrivee_f < fin
+        ) AS conflits';
+
+        $stmt = $db->prepare($sql);
+        $stmt->bindValue(':id_bungalow_r', $idBungalow, PDO::PARAM_INT);
+        $stmt->bindValue(':depart_r', $depart, PDO::PARAM_STR);
+        $stmt->bindValue(':arrivee_r', $arrivee, PDO::PARAM_STR);
+        $stmt->bindValue(':id_bungalow_f', $idBungalow, PDO::PARAM_INT);
+        $stmt->bindValue(':depart_f', $depart, PDO::PARAM_STR);
+        $stmt->bindValue(':arrivee_f', $arrivee, PDO::PARAM_STR);
+        $stmt->execute();
+
+        $conflits = (int) $stmt->fetchColumn();
+
+        if ($conflits > 0) {
+            return ['Le bungalow n\'est pas disponible sur cette p�riode (occup� ou ferm�).'];
+        }
+
+        return [];
+    }
+}
